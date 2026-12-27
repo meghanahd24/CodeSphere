@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Playground | CodeSphere</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .playground {
+            padding: 40px 7%;
+        }
+
+        .editor-box {
+            background: #151e33;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #293451;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 11px 16px;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+        }
+
+        select {
+            background: #273451;
+            color: white;
+        }
+
+        button {
+            background: #8062e9;
+            color: white;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 18px;
+            background: #080d19;
+            color: #c8d5ff;
+            border: 1px solid #293451;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        .output-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #080d19;
+            border-radius: 8px;
+            min-height: 100px;
+        }
+
+        .output-box p {
+            color: #aeb7cc;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="logo">
+                CodeSphere<span>.</span>
+            </a>
+
+            <a href="../index.html" class="nav-btn">
+                Back Home
+            </a>
+        </nav>
+    </header>
+
+    <main class="playground">
+
+        <h1>Code Playground 💻</h1>
+
+        <p class="section-description">
+            Write and practise your programming skills.
+        </p>
+
+        <div class="editor-box">
+
+            <div class="editor-header">
+
+                <h3>Online Code Editor</h3>
+
+                <select id="language">
+                    <option value="c">C</option>
+                    <option value="cpp">C++</option>
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                </select>
+
+                <button onclick="clearCode()">
+                    Clear Code
+                </button>
+
+            </div>
+
+            <textarea id="code" spellcheck="false" placeholder="Write your code here..."></textarea>
+
+            <br><br>
+
+            <button onclick="showMessage()">
+                Run Code
+            </button>
+
+            <div class="output-box">
+
+                <h3>Output</h3>
+
+                <p id="output">
+                    Your program output will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+ 
+<script>
+    function clearCode() {
+        document.getElementById("code").value = "";
+        document.getElementById("output").textContent = "Editor cleared.";
+    }
+
+    async function showMessage() {
+        const code = document.getElementById("code").value;
+        const language = document.getElementById("language").value;
+        const output = document.getElementById("output");
+
+        if (!code.trim()) {
+            output.textContent = "Please enter your code first.";
+            return;
+        }
+
+        output.textContent = "Running your program...";
+
+        try {
+            const response = await fetch("http://127.0.0.1:5000/api/run", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    language: language,
+                    code: code
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Execution failed.");
+            }
+
+            output.textContent =
+                result.output ||
+                result.error ||
+                result.status ||
+                "No output.";
+
+        } catch (error) {
+            output.textContent = "Error: " + error.message;
+        }
+    }
+</script>
+
+
+</body>
+</html>
