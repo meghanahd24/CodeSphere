@@ -12,7 +12,8 @@ app = Flask(__name__)
 
 CORS(app, origins=[
     "http://127.0.0.1:5500",
-    "http://localhost:5500"
+    "http://localhost:5500",
+    "https://codesphere-frontend-wjzl.onrender.com"
 ])
 
 JUDGE0_URL = os.getenv("JUDGE0_API_URL", "https://ce.judge0.com")
