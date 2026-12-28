@@ -16,7 +16,16 @@ CORS(app, origins=[
     "https://codesphere-frontend-wjzl.onrender.com"
 ])
 
-JUDGE0_URL = os.getenv("JUDGE0_API_URL", "https://ce.judge0.com")
+JUDGE0_URL = os.getenv(
+    "JUDGE0_API_URL",
+    "https://api.onlinecompiler.io/api/judge0"
+)
+
+JUDGE0_API_KEY = os.getenv("JUDGE0_API_KEY")
+
+JUDGE0_HEADERS = {
+    "Authorization": JUDGE0_API_KEY
+} if JUDGE0_API_KEY else {}
 
 LANGUAGES = {
     "c": 50,
@@ -53,9 +62,13 @@ def run_code():
     if not isinstance(stdin, str) or len(stdin) > 5000:
         return jsonify({"error": "Invalid program input"}), 400
 
+    if not JUDGE0_API_KEY:
+        return jsonify({"error": "Compiler API key is not configured."}), 500
+
     try:
         response = requests.post(
             f"{JUDGE0_URL}/submissions",
+            headers=JUDGE0_HEADERS,
             params={"base64_encoded": "false", "wait": "false"},
             json={
                 "source_code": source_code,
@@ -74,6 +87,7 @@ def run_code():
         for _ in range(15):
             result = requests.get(
                 f"{JUDGE0_URL}/submissions/{token}",
+                headers=JUDGE0_HEADERS,
                 params={
                     "base64_encoded": "false",
                     "fields": "stdout,stderr,compile_output,message,status,time,memory"
@@ -107,7 +121,7 @@ def run_code():
         }), 504
 
     except requests.RequestException as e:
-        print("JUDGE0 ERROR:", repr(e))
+        print("ONLINECOMPILER ERROR:", repr(e))
 
         return jsonify({
             "error": "Unable to connect to the compiler service."
