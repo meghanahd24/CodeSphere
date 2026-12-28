@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visualizer | CodeSphere</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.visualizer {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+}
+.visualizer h1, .visualizer h2 { text-align: center; }
+.visualizer p { text-align: center; }
+.panel {
+    background: #151b2b;
+    padding: 22px;
+    border-radius: 14px;
+    margin: 20px 0;
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+button, select, input {
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #222c40;
+    color: white;
+}
+button { cursor: pointer; }
+button:hover { background: #394966; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.bars {
+    min-height: 270px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 5px;
+    overflow-x: auto;
+}
+.bar {
+    min-width: 35px;
+    max-width: 65px;
+    flex: 1;
+    background: #4385ee;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+    color: white;
+    font-weight: bold;
+    transition: height .25s, background .2s;
+}
+.bar.active { background: #f59e0b; }
+.bar.sorted { background: #22c55e; }
+.bar.found { background: #a855f7; }
+.status {
+    text-align: center;
+    min-height: 30px;
+    color: #93c5fd;
+    margin-top: 12px;
+}
+input[type="range"] { padding: 0; }
+@media(max-width:600px) {
+    .visualizer { padding: 12px; }
+    .panel { padding: 14px; }
+    .bar { min-width: 23px; font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">CodeSphere<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="notes.html">Notes</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="visualizer">
+    <h1>📊 DSA Visualizer</h1>
+    <p>Learn data structures and algorithms through interactive visualizations.</p>
+
+    <section class="panel">
+        <h2>Array Visualization</h2>
+        <p>Choose an algorithm and watch how it works.</p>
+
+        <div class="controls">
+            <select id="algorithm">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="linear">Linear Search</option>
+                <option value="binary">Binary Search</option>
+            </select>
+
+            <input id="searchValue" type="number" placeholder="Search value" style="width:130px">
+            <button onclick="startAlgorithm()">Visualize</button>
+            <button onclick="randomArray()">Random Array</button>
+            <button onclick="resetArray()">Reset</button>
+        </div>
+
+        <div class="bars" id="bars"></div>
+
+        <div class="controls">
+            <button id="previous" onclick="previousStep()" disabled>← Previous</button>
+            <button id="play" onclick="playAnimation()" disabled>▶ Play</button>
+            <button id="pause" onclick="pauseAnimation()" disabled>⏸ Pause</button>
+            <button id="next" onclick="nextStep()" disabled>Next →</button>
+        </div>
+
+        <div class="controls">
+            <label for="speed">Animation Speed:</label>
+            <input id="speed" type="range" min="1" max="10" value="5">
+        </div>
+
+        <div class="status" id="status">Choose an algorithm and click Visualize.</div>
+    </section>
+
+    <section class="panel">
+        <h2>How it works</h2>
+        <p id="explanation">
+            Select an algorithm to see its explanation here.
+        </p>
+    </section>
+</main>
+
+<script>
+const initialArray = [45, 20, 70, 10, 55, 30, 85];
+let array = [...initialArray];
+let steps = [];
+let currentStep = 0;
+let timer = null;
+
+const bars = document.getElementById("bars");
+const statusText = document.getElementById("status");
+const explanation = document.getElementById("explanation");
+
+const descriptions = {
+    bubble: "Bubble Sort compares adjacent elements and swaps them if they are in the wrong order. Repeated passes move larger values towards the end.",
+    selection: "Selection Sort repeatedly finds the smallest remaining element and places it in its correct position.",
+    insertion: "Insertion Sort takes one element at a time and inserts it into the correct position in the already sorted portion.",
+    linear: "Linear Search checks each element one by one until the target is found or the array ends.",
+    binary: "Binary Search works on a sorted array. It repeatedly checks the middle element and eliminates half of the remaining search range."
+};
+
+function render(values, active = [], sorted = [], found = []) {
+    bars.innerHTML = "";
+
+    values.forEach((value, index) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = Math.max(35, value * 2.3) + "px";
+        bar.textContent = value;
+
+        if (found.includes(index)) bar.classList.add("found");
+        else if (sorted.includes(index)) bar.classList.add("sorted");
+        else if (active.includes(index)) bar.classList.add("active");
+
+        bars.appendChild(bar);
+    });
+}
+
+function addStep(values, active = [], sorted = [], message = "", found = []) {
+    steps.push({
+        values: [...values],
+        active: [...active],
+        sorted: [...sorted],
+        found: [...found],
+        message
+    });
+}
+
+function makeBubbleSort() {
+    let a = [...array];
+    let done = [];
+
+    addStep(a, [], [], "Starting Bubble Sort.");
+
+    for (let i = 0; i < a.length - 1; i++) {
+        for (let j = 0; j < a.length - i - 1; j++) {
+            addStep(a, [j, j + 1], done,
+                `Comparing ${a[j]} and ${a[j + 1]}.`);
+
+            if (a[j] > a[j + 1]) {
+                [a[j], a[j + 1]] = [a[j + 1], a[j]];
+                addStep(a, [j, j + 1], done,
+                    "The elements are swapped.");
+            }
+        }
+        done = Array.from({length: i + 1}, (_, k) => a.length - 1 - k);
+    }
+
+    addStep(a, [], a.map((_, i) => i), "Bubble Sort completed.");
+}
+
+function makeSelectionSort() {
+    let a = [...array];
+    let done = [];
+
+    addStep(a, [], [], "Starting Selection Sort.");
+
+    for (let i = 0; i < a.length - 1; i++) {
+        let min = i;
+
+        for (let j = i + 1; j < a.length; j++) {
+            addStep(a, [min, j], done,
+                `Comparing ${a[min]} and ${a[j]}.`);
+
+            if (a[j] < a[min]) min = j;
+        }
+
+        [a[i], a[min]] = [a[min], a[i]];
+        done = Array.from({length: i + 1}, (_, k) => k);
+
+        addStep(a, [i], done, "Smallest element placed in position.");
+    }
+
+    addStep(a, [], a.map((_, i) => i), "Selection Sort completed.");
+}
+
+function makeInsertionSort() {
+    let a = [...array];
+
+    addStep(a, [], [0], "Starting Insertion Sort.");
+
+    for (let i = 1; i < a.length; i++) {
+        let key = a[i];
+        let j = i - 1;
+
+        while (j >= 0 && a[j] > key) {
+            addStep(a, [j, j + 1],
+                Array.from({length: i}, (_, k) => k),
+                `Moving ${a[j]} one position to the right.`);
+
+            a[j + 1] = a[j];
+            j--;
+        }
+
+        a[j + 1] = key;
+
+        addStep(a, [j + 1],
+            Array.from({length: i + 1}, (_, k) => k),
+            `Inserted ${key} into its correct position.`);
+    }
+
+    addStep(a, [], a.map((_, i) => i), "Insertion Sort completed.");
+}
+
+function makeLinearSearch(target) {
+    let a = [...array];
+    addStep(a, [], [], `Searching for ${target}.`);
+
+    for (let i = 0; i < a.length; i++) {
+        addStep(a, [i], [],
+            `Checking position ${i + 1}: ${a[i]}.`);
+
+        if (a[i] === target) {
+            addStep(a, [], [], `Found ${target} at position ${i + 1}.`, [i]);
+            return;
+        }
+    }
+
+    addStep(a, [], [], `${target} was not found in the array.`);
+}
+
+function makeBinarySearch(target) {
+    let a = [...array].sort((x, y) => x - y);
+
+    addStep(a, [], [], "Array sorted for Binary Search.");
+
+    let low = 0;
+    let high = a.length - 1;
+
+    while (low <= high) {
+        let mid = Math.floor((low + high) / 2);
+
+        addStep(a, [mid], [],
+            `Checking middle value ${a[mid]}.`);
+
+        if (a[mid] === target) {
+            addStep(a, [], [], `Found ${target} at position ${mid + 1} in the sorted array.`, [mid]);
+            return;
+        }
+
+        if (a[mid] < target) {
+            low = mid + 1;
+            addStep(a, [], [],
+                "Target is larger. Search the right half.");
+        } else {
+            high = mid - 1;
+            addStep(a, [], [],
+                "Target is smaller. Search the left half.");
+        }
+    }
+
+    addStep(a, [], [], `${target} was not found in the array.`);
+}
+
+function startAlgorithm() {
+    pauseAnimation();
+
+    const algorithm = document.getElementById("algorithm").value;
+    const target = Number(document.getElementById("searchValue").value);
+
+    steps = [];
+    currentStep = 0;
+
+    explanation.textContent = descriptions[algorithm];
+
+    if (algorithm === "linear" || algorithm === "binary") {
+        if (document.getElementById("searchValue").value === "") {
+            statusText.textContent = "Please enter a number to search.";
+            return;
+        }
+
+        if (algorithm === "linear") makeLinearSearch(target);
+        else makeBinarySearch(target);
+    } else {
+        if (algorithm === "bubble") makeBubbleSort();
+        if (algorithm === "selection") makeSelectionSort();
+        if (algorithm === "insertion") makeInsertionSort();
+    }
+
+    document.getElementById("previous").disabled = true;
+    document.getElementById("next").disabled = false;
+    document.getElementById("play").disabled = false;
+    document.getElementById("pause").disabled = false;
+
+    showStep();
+}
+
+function showStep() {
+    const step = steps[currentStep];
+    if (!step) return;
+
+    render(step.values, step.active, step.sorted, step.found);
+    statusText.textContent =
+        `Step ${currentStep + 1} of ${steps.length}: ${step.message}`;
+
+    document.getElementById("previous").disabled = currentStep === 0;
+    document.getElementById("next").disabled = currentStep === steps.length - 1;
+    document.getElementById("play").disabled = currentStep === steps.length - 1;
+}
+
+function nextStep() {
+    pauseAnimation();
+    if (currentStep < steps.length - 1) {
+        currentStep++;
+        showStep();
+    }
+}
+
+function previousStep() {
+    pauseAnimation();
+    if (currentStep > 0) {
+        currentStep--;
+        showStep();
+    }
+}
+
+function playAnimation() {
+    if (!steps.length || currentStep >= steps.length - 1) return;
+
+    pauseAnimation();
+
+    const speed = Number(document.getElementById("speed").value);
+    const delay = 1100 - speed * 100;
+
+    timer = setInterval(() => {
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep();
+        } else {
+            pauseAnimation();
+        }
+    }, delay);
+}
+
+function pauseAnimation() {
+    if (timer) {
+        clearInterval(timer);
+        timer = null;
+    }
+}
+
+function randomArray() {
+    pauseAnimation();
+    array = Array.from({length: 7}, () =>
+        Math.floor(Math.random() * 90) + 10
+    );
+    steps = [];
+    currentStep = 0;
+    render(array);
+    statusText.textContent = "New random array generated.";
+    resetControls();
+}
+
+function resetArray() {
+    pauseAnimation();
+    array = [...initialArray];
+    steps = [];
+    currentStep = 0;
+    render(array);
+    statusText.textContent = "Array reset to its original values.";
+    explanation.textContent = "Select an algorithm to see its explanation here.";
+    resetControls();
+}
+
+function resetControls() {
+    document.getElementById("previous").disabled = true;
+    document.getElementById("next").disabled = true;
+    document.getElementById("play").disabled = true;
+    document.getElementById("pause").disabled = true;
+}
+
+render(array);
+resetControls();
+</script>
+</body>
+</html>
