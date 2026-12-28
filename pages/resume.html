@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder | CodeSphere</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.builder {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 20px;
+}
+.builder h1, .intro { text-align: center; }
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+.form-panel, .preview-panel {
+    background: #151b2b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+}
+.form-panel h2 { margin-top: 25px; }
+.form-panel h2:first-child { margin-top: 0; }
+
+.form-group {
+    margin: 14px 0;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #222c40;
+    color: white;
+    font: inherit;
+}
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: 2px solid #60a5fa;
+}
+.help {
+    color: #94a3b8;
+    font-size: 12px;
+}
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.action-buttons button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+.action-buttons button:hover { background: #1d4ed8; }
+.action-buttons .secondary { background: #475569; }
+
+.resume-paper {
+    background: white;
+    color: #1e293b;
+    padding: 35px;
+    min-height: 700px;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+    font-family: Arial, sans-serif;
+}
+.resume-paper h1 {
+    color: #1e3a8a;
+    margin: 0 0 8px;
+    text-align: left;
+    font-size: 28px;
+}
+.resume-paper h2 {
+    color: #1e3a8a;
+    font-size: 17px;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 5px;
+    margin-top: 23px;
+}
+.resume-paper p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+.resume-paper .contact {
+    color: #475569;
+    font-size: 12px;
+}
+.resume-paper .resume-item {
+    margin: 10px 0;
+    white-space: pre-line;
+}
+.resume-paper .resume-skills {
+    line-height: 1.8;
+    font-size: 13px;
+}
+.placeholder {
+    color: #64748b;
+    font-style: italic;
+}
+@media(max-width:850px) {
+    .builder-layout { grid-template-columns: 1fr; }
+}
+@media print {
+    body * { visibility: hidden !important; }
+    #resumePaper, #resumePaper * {
+        visibility: visible !important;
+    }
+    #resumePaper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        min-height: auto;
+        padding: 15mm;
+        box-sizing: border-box;
+        border-radius: 0;
+    }
+    @page {
+        size: A4;
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="../index.html" class="logo">CodeSphere<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="notes.html">Notes</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="builder">
+
+<h1>📄 Resume Builder</h1>
+<p class="intro">Create a professional resume and download it as a PDF.</p>
+
+<div class="builder-layout">
+
+<section class="form-panel">
+
+<h2>Personal Information</h2>
+
+<div class="form-group">
+<label for="name">Full Name</label>
+<input id="name" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="example@email.com">
+</div>
+
+<div class="form-group">
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" placeholder="Enter phone number">
+</div>
+
+<div class="form-group">
+<label for="location">Location</label>
+<input id="location" placeholder="City, State">
+</div>
+
+<div class="form-group">
+<label for="linkedin">LinkedIn Profile</label>
+<input id="linkedin" placeholder="LinkedIn URL">
+</div>
+
+<div class="form-group">
+<label for="github">GitHub Profile</label>
+<input id="github" placeholder="GitHub URL">
+</div>
+
+<div class="form-group">
+<label for="summary">Professional Summary</label>
+<textarea id="summary" placeholder="Write a short introduction about your education, interests and career goals."></textarea>
+</div>
+
+<h2>Education</h2>
+
+<div class="form-group">
+<label for="degree">Degree / Course</label>
+<input id="degree" placeholder="e.g. B.E. Computer Science">
+</div>
+
+<div class="form-group">
+<label for="college">College / Institution</label>
+<input id="college" placeholder="Institution name">
+</div>
+
+<div class="form-group">
+<label for="year">Year / Duration</label>
+<input id="year" placeholder="e.g. 2025 - 2029">
+</div>
+
+<div class="form-group">
+<label for="grade">CGPA / Percentage</label>
+<input id="grade" placeholder="e.g. 9.5 CGPA">
+</div>
+
+<h2>Technical Skills</h2>
+
+<div class="form-group">
+<label for="skills">Skills</label>
+<textarea id="skills" placeholder="Python, C++, HTML, CSS, SQL"></textarea>
+<p class="help">Separate skills using commas.</p>
+</div>
+
+<h2>Projects</h2>
+
+<div class="form-group">
+<label for="projects">Project Details</label>
+<textarea id="projects" placeholder="Project name - Description and technologies used."></textarea>
+<p class="help">Enter each project on a new line.</p>
+</div>
+
+<h2>Certifications</h2>
+
+<div class="form-group">
+<label for="certifications">Certifications</label>
+<textarea id="certifications" placeholder="Certificate name - Issuing organization"></textarea>
+<p class="help">Enter each certification on a new line.</p>
+</div>
+
+<div class="action-buttons">
+<button onclick="updateResume()">Update Preview</button>
+<button onclick="downloadPDF()">Download PDF</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+</div>
+
+</section>
+
+<section class="preview-panel">
+
+<h2>Live Resume Preview</h2>
+<p class="help">Your resume updates automatically as you type.</p>
+
+<div class="resume-paper" id="resumePaper">
+
+<h1 id="previewName">Your Name</h1>
+<p class="contact" id="previewContact">
+Email | Phone | Location
+</p>
+<p class="contact" id="previewLinks"></p>
+
+<h2>Professional Summary</h2>
+<p id="previewSummary" class="placeholder">
+Your professional summary will appear here.
+</p>
+
+<h2>Education</h2>
+<div id="previewEducation" class="resume-item placeholder">
+Your education details will appear here.
+</div>
+
+<h2>Technical Skills</h2>
+<p id="previewSkills" class="resume-skills placeholder">
+Your skills will appear here.
+</p>
+
+<h2>Projects</h2>
+<div id="previewProjects" class="resume-item placeholder">
+Your projects will appear here.
+</div>
+
+<h2>Certifications</h2>
+<div id="previewCertifications" class="resume-item placeholder">
+Your certifications will appear here.
+</div>
+
+</div>
+</section>
+
+</div>
+</main>
+
+<script>
+const fields = [
+    "name", "email", "phone", "location",
+    "linkedin", "github", "summary",
+    "degree", "college", "year", "grade",
+    "skills", "projects", "certifications"
+];
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function setText(id, value, fallback) {
+    const element = document.getElementById(id);
+    element.textContent = value || fallback;
+    element.classList.toggle("placeholder", !value);
+}
+
+function updateResume() {
+    setText("previewName", getValue("name"), "Your Name");
+
+    const contact = [
+        getValue("email"),
+        getValue("phone"),
+        getValue("location")
+    ].filter(Boolean).join(" | ");
+
+    setText("previewContact", contact, "Email | Phone | Location");
+
+    const links = [
+        getValue("linkedin"),
+        getValue("github")
+    ].filter(Boolean).join(" | ");
+
+    setText("previewLinks", links, "");
+
+    setText(
+        "previewSummary",
+        getValue("summary"),
+        "Your professional summary will appear here."
+    );
+
+    const education = [
+        getValue("degree"),
+        getValue("college"),
+        getValue("year"),
+        getValue("grade")
+    ].filter(Boolean).join("\n");
+
+    setText(
+        "previewEducation",
+        education,
+        "Your education details will appear here."
+    );
+
+    setText(
+        "previewSkills",
+        getValue("skills"),
+        "Your skills will appear here."
+    );
+
+    setText(
+        "previewProjects",
+        getValue("projects"),
+        "Your projects will appear here."
+    );
+
+    setText(
+        "previewCertifications",
+        getValue("certifications"),
+        "Your certifications will appear here."
+    );
+}
+
+function downloadPDF() {
+    updateResume();
+
+    if (!getValue("name")) {
+        alert("Please enter your full name before downloading.");
+        document.getElementById("name").focus();
+        return;
+    }
+
+    window.print();
+}
+
+function clearForm() {
+    const confirmed = confirm("Are you sure you want to clear all resume details?");
+
+    if (!confirmed) return;
+
+    fields.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    updateResume();
+}
+
+fields.forEach(id => {
+    document.getElementById(id).addEventListener("input", updateResume);
+});
+
+updateResume();
+</script>
+
+</body>
+</html>
