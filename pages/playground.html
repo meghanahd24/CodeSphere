@@ -139,13 +139,13 @@
 
  
 <script>
-    function clearCode() {
+    window.clearCode = function () {
         document.getElementById("code").value = "";
         document.getElementById("output").textContent = "Editor cleared.";
-    }
+    };
 
  ```javascript
-async function showMessage() {
+window.showMessage = async function () {
     const code = document.getElementById("code").value;
     const language = document.getElementById("language").value;
     const output = document.getElementById("output");
@@ -187,7 +187,7 @@ async function showMessage() {
     } catch (error) {
         output.textContent = "Error: " + error.message;
     }
-}
+};
 
 </script>
 
