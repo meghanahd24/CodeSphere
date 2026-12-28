@@ -24,7 +24,7 @@ JUDGE0_URL = os.getenv(
 JUDGE0_API_KEY = os.getenv("JUDGE0_API_KEY")
 
 JUDGE0_HEADERS = {
-    "Authorization": JUDGE0_API_KEY
+    "X-Auth-Token": JUDGE0_API_KEY
 } if JUDGE0_API_KEY else {}
 
 LANGUAGES = {
