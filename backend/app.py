@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_limiter import Limiter
@@ -261,6 +262,69 @@ def login():
 
         return jsonify({
             "error": "Login failed. Please try again."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection:
+            connection.close()
+
+
+# --------------------------------
+# VERIFY STUDENT SESSION
+# --------------------------------
+
+@app.route("/api/me", methods=["GET"])
+def get_current_user():
+
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return jsonify({
+            "error": "Not logged in"
+        }), 401
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            """
+            SELECT id, name, email
+            FROM users
+            WHERE id = %s
+            """,
+            (user_id,)
+        )
+
+        user = cursor.fetchone()
+
+        if not user:
+            session.clear()
+
+            return jsonify({
+                "error": "User account not found"
+            }), 401
+
+        return jsonify({
+            "authenticated": True,
+            "user": {
+                "id": user[0],
+                "name": user[1],
+                "email": user[2]
+            }
+        }), 200
+
+    except Exception:
+        app.logger.exception("Session verification failed")
+
+        return jsonify({
+            "error": "Unable to verify session"
         }), 500
 
     finally:
