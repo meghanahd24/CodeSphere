@@ -1,19 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | CodeSphere</title>
 
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
         body {
+            margin: 0;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 25px;
+            box-sizing: border-box;
+            background: #0b1020;
+            color: white;
+            font-family: Arial, sans-serif;
         }
 
         .login-card {
@@ -21,33 +28,53 @@
             max-width: 430px;
             padding: 35px;
             border-radius: 15px;
-            background: white;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+            background: #151e33;
+            border: 1px solid #293451;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+
+        .logo {
+            text-align: center;
+            color: #a58bff;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
         }
 
         .login-card h1 {
             text-align: center;
+            color: #a58bff;
             margin-bottom: 10px;
         }
 
         .subtitle {
             text-align: center;
             margin-bottom: 25px;
-            color: #666;
+            color: #b7c0d2;
         }
 
         .login-card label {
             display: block;
             margin: 15px 0 7px;
+            color: #ffffff;
             font-weight: 600;
         }
 
         .login-card input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
+            padding: 13px;
+            box-sizing: border-box;
+            border: 1px solid #35415e;
             border-radius: 7px;
+            background: #0b1020;
+            color: white;
             font-size: 15px;
+            outline: none;
+        }
+
+        .login-card input:focus {
+            border-color: #a58bff;
         }
 
         .login-card button {
@@ -56,10 +83,15 @@
             padding: 13px;
             border: none;
             border-radius: 7px;
-            background: #2563eb;
+            background: #8062e9;
             color: white;
             font-size: 16px;
             cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-card button:hover {
+            background: #6846d6;
         }
 
         .login-card button:disabled {
@@ -71,16 +103,22 @@
             margin-top: 15px;
             text-align: center;
             font-size: 14px;
+            line-height: 1.5;
         }
 
         .register-link {
             text-align: center;
             margin-top: 20px;
+            color: #b7c0d2;
         }
 
         .register-link a {
-            color: #2563eb;
+            color: #a58bff;
             text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -88,12 +126,19 @@
 <body>
 
     <div class="login-card">
+
+        <div class="logo">CodeSphere.</div>
+
         <h1>Welcome Back!</h1>
-        <p class="subtitle">Login to your CodeSphere account</p>
+
+        <p class="subtitle">
+            Login to your CodeSphere account
+        </p>
 
         <form id="loginForm">
 
             <label for="email">Email Address</label>
+
             <input
                 type="email"
                 id="email"
@@ -103,6 +148,7 @@
             >
 
             <label for="password">Password</label>
+
             <input
                 type="password"
                 id="password"
@@ -111,63 +157,123 @@
                 required
             >
 
-            <button type="submit" id="loginButton">Login</button>
+            <button type="submit" id="loginButton">
+                Login
+            </button>
 
             <p id="message" role="status"></p>
+
         </form>
 
         <p class="register-link">
             Don't have an account?
             <a href="register.html">Create Account</a>
         </p>
+
+        <p class="register-link">
+            <a href="../index.html">← Back to Home</a>
+        </p>
+
     </div>
 
     <script>
         const API_URL = "https://codesphere-8fcy.onrender.com";
 
-        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+
+        loginForm.addEventListener("submit", async function(event) {
+
             event.preventDefault();
 
             const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value;
-            const message = document.getElementById("message");
-            const button = document.getElementById("loginButton");
 
-            button.disabled = true;
-            button.textContent = "Logging in...";
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
             message.textContent = "";
+            message.style.color = "#b7c0d2";
 
             try {
-                const response = await fetch(`${API_URL}/api/login`, {
-                    method: "POST",
-                    credentials: "include",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ email, password })
-                });
 
-                const data = await response.json();
+                // STEP 1: LOGIN
 
-                if (!response.ok) {
-                    throw new Error(data.error || data.message || "Login failed.");
+                const loginResponse = await fetch(
+                    `${API_URL}/api/login`,
+                    {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const loginData = await loginResponse.json();
+
+                if (!loginResponse.ok) {
+                    throw new Error(
+                        loginData.error || "Login failed."
+                    );
                 }
 
-                message.style.color = "green";
-                message.textContent = "Login successful!";
+                message.style.color = "#a58bff";
+                message.textContent = "Login successful! Verifying session...";
 
-                sessionStorage.setItem("codesphereUser", JSON.stringify(data.user));
+                // STEP 2: VERIFY SERVER SESSION
 
-                setTimeout(() => {
-                   window.location.href = "dashboard.html";
-                }, 1000);
+                const verifyResponse = await fetch(
+                    `${API_URL}/api/me`,
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const verifyData = await verifyResponse.json();
+
+                if (!verifyResponse.ok || !verifyData.authenticated) {
+                    throw new Error(
+                        verifyData.error ||
+                        "Login succeeded, but session verification failed."
+                    );
+                }
+
+                const user = verifyData.user;
+
+                if (!user || !user.id || !user.email) {
+                    throw new Error("Invalid user session.");
+                }
+
+                // STEP 3: SAVE USER INFORMATION
+
+                sessionStorage.setItem(
+                    "codesphereUser",
+                    JSON.stringify(user)
+                );
+
+                // STEP 4: REDIRECT TO DASHBOARD
+
+                message.style.color = "#4ade80";
+                message.textContent = "Verified! Opening dashboard...";
+
+                loginButton.textContent = "Success!";
+
+                window.location.replace("dashboard.html");
 
             } catch (error) {
-                message.style.color = "red";
+
+                message.style.color = "#ff7777";
                 message.textContent = error.message;
-            } finally {
-                button.disabled = false;
-                button.textContent = "Login";
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
             }
         });
     </script>
