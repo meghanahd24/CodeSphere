@@ -20,6 +20,12 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 @app.route("/")
 def homepage():
     return send_from_directory(BASE_DIR, "index.html")
+@app.route("/google155669e7f54059d7.html")
+def google_verification():
+    return send_from_directory(
+        BASE_DIR,
+        "google155669e7f54059d7.html"
+    )
 
 @app.route("/pages/<path:filename>")
 def frontend_pages(filename):
