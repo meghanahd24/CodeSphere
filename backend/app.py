@@ -25,8 +25,8 @@ if not app.secret_key:
 
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.getenv("RENDER") is not None,
+SESSION_COOKIE_SAMESITE="None",
+SESSION_COOKIE_SECURE=True,
     PERMANENT_SESSION_LIFETIME=3600
 )
 
