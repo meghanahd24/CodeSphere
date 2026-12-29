@@ -8,12 +8,43 @@
 <link rel="stylesheet" href="../css/style.css">
 
 <style>
+body {
+    margin: 0;
+    background: #0b1020;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #11182b;
+}
+
+.nav-links a {
+    color: #ffffff;
+}
+
+.nav-links a:hover {
+    color: #a58bff;
+}
+
 .showcase {
     max-width: 1150px;
     margin: 40px auto;
     padding: 20px;
 }
-.showcase h1, .showcase .intro { text-align: center; }
+
+.showcase h1 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.showcase .intro {
+    text-align: center;
+    color: #b7c0d2;
+    line-height: 1.6;
+}
+
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -21,71 +52,133 @@
     gap: 12px;
     margin: 25px 0;
 }
-.toolbar input, .toolbar select {
+
+.toolbar input,
+.toolbar select {
     padding: 12px;
-    border: 1px solid #475569;
+    border: 1px solid #394966;
     border-radius: 8px;
-    background: #151b2b;
+    background: #151e33;
     color: white;
+    font-size: 14px;
+    outline: none;
 }
-.toolbar input { width: min(100%, 350px); }
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: #a58bff;
+}
+
+.toolbar input {
+    width: min(100%, 350px);
+}
+
+.toolbar input::placeholder {
+    color: #8995aa;
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 22px;
 }
+
 .project-card {
-    background: #151b2b;
-    border: 1px solid #29364c;
+    background: #151e33;
+    border: 1px solid #293451;
     border-radius: 14px;
     padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    transition: 0.25s;
 }
-.project-card h2 { font-size: 21px; margin: 0; }
-.project-card p { line-height: 1.6; color: #cbd5e1; }
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: #8062e9;
+    box-shadow: 0 8px 22px rgba(128, 98, 233, 0.12);
+}
+
+.project-card h2 {
+    font-size: 21px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.project-card p {
+    line-height: 1.6;
+    color: #b7c0d2;
+}
+
 .category {
-    color: #93c5fd;
+    color: #a58bff;
     font-size: 13px;
     font-weight: bold;
+    letter-spacing: 0.5px;
 }
+
 .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
 }
+
 .tag {
-    background: #29364c;
+    background: #293451;
     color: #cbd5e1;
     border-radius: 20px;
     padding: 5px 10px;
     font-size: 12px;
 }
+
 .card-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: auto;
 }
-.card-actions button, .card-actions a {
+
+.card-actions button,
+.card-actions a {
     border: 0;
     border-radius: 7px;
     padding: 10px 13px;
-    background: #2563eb;
+    background: #8062e9;
     color: white;
     text-decoration: none;
     cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
 }
-.card-actions button:hover, .card-actions a:hover {
-    background: #1d4ed8;
+
+.card-actions button:hover,
+.card-actions a:hover {
+    background: #9b7bff;
 }
-.card-actions .secondary { background: #334155; }
+
+.card-actions .secondary {
+    background: #334155;
+}
+
+#projectCount {
+    color: #a58bff;
+    text-align: center;
+    margin: 15px 0;
+}
+
 .empty {
     text-align: center;
     padding: 35px;
     display: none;
+    color: #b7c0d2;
 }
+
+.empty h2 {
+    color: #ffffff;
+}
+
 .modal {
     display: none;
     position: fixed;
@@ -96,15 +189,32 @@
     justify-content: center;
     padding: 18px;
 }
+
 .modal-content {
-    background: #151b2b;
-    border: 1px solid #475569;
+    background: #151e33;
+    border: 1px solid #394966;
     border-radius: 14px;
     padding: 25px;
     width: min(100%, 550px);
     max-height: 85vh;
     overflow-y: auto;
+    color: #ffffff;
 }
+
+.modal-content h2 {
+    color: #a58bff;
+    margin-top: 35px;
+}
+
+.modal-content h3 {
+    color: #ffffff;
+}
+
+.modal-content p {
+    color: #b7c0d2;
+    line-height: 1.7;
+}
+
 .close {
     float: right;
     background: #334155;
@@ -114,8 +224,23 @@
     border-radius: 6px;
     cursor: pointer;
 }
+
+.close:hover {
+    background: #475569;
+}
+
 @media(max-width:600px) {
-    .showcase { padding: 12px; }
+    .showcase {
+        padding: 12px;
+    }
+
+    .showcase h1 {
+        font-size: 25px;
+    }
+
+    .project-card {
+        padding: 17px;
+    }
 }
 </style>
 </head>
@@ -135,7 +260,9 @@
 </header>
 
 <main class="showcase">
+
     <h1>🚀 Project Showcase</h1>
+
     <p class="intro">
         Explore programming projects, discover ideas and learn new technologies.
     </p>
@@ -165,14 +292,18 @@
         <article class="project-card"
             data-category="web"
             data-name="student management system">
+
             <span class="category">WEB DEVELOPMENT</span>
             <h2>Student Management System</h2>
+
             <p>A demonstration project for managing student details, academic records and student information.</p>
+
             <div class="tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
                 <span class="tag">JavaScript</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(0)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -182,13 +313,17 @@
         <article class="project-card"
             data-category="python"
             data-name="expense tracker">
+
             <span class="category">PYTHON</span>
             <h2>Expense Tracker</h2>
+
             <p>A sample application concept for recording expenses, organizing transactions and viewing spending summaries.</p>
+
             <div class="tags">
                 <span class="tag">Python</span>
                 <span class="tag">SQLite</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(1)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -198,14 +333,18 @@
         <article class="project-card"
             data-category="java"
             data-name="library management system">
+
             <span class="category">JAVA</span>
             <h2>Library Management System</h2>
+
             <p>A demonstration of book records, issue tracking and library management using object-oriented programming.</p>
+
             <div class="tags">
                 <span class="tag">Java</span>
                 <span class="tag">OOP</span>
                 <span class="tag">MySQL</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(2)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -215,13 +354,17 @@
         <article class="project-card"
             data-category="aiml"
             data-name="spam message detector">
+
             <span class="category">AI / ML</span>
             <h2>Spam Message Detector</h2>
+
             <p>A sample machine learning project idea for classifying messages as spam or legitimate messages.</p>
+
             <div class="tags">
                 <span class="tag">Python</span>
                 <span class="tag">Machine Learning</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(3)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -231,13 +374,17 @@
         <article class="project-card"
             data-category="database"
             data-name="hospital management system">
+
             <span class="category">DATABASE</span>
             <h2>Hospital Management System</h2>
+
             <p>A sample database application concept for managing patient records, appointments and hospital information.</p>
+
             <div class="tags">
                 <span class="tag">MySQL</span>
                 <span class="tag">SQL</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(4)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -247,14 +394,18 @@
         <article class="project-card"
             data-category="web"
             data-name="online quiz application">
+
             <span class="category">WEB DEVELOPMENT</span>
             <h2>Online Quiz Application</h2>
+
             <p>A sample interactive quiz concept with multiple-choice questions, score calculation and results.</p>
+
             <div class="tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
                 <span class="tag">JavaScript</span>
             </div>
+
             <div class="card-actions">
                 <button onclick="showDetails(5)">View Details</button>
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -267,14 +418,18 @@
         <h2>No projects found</h2>
         <p>Try another search term or category.</p>
     </div>
+
 </main>
 
 <div class="modal" id="detailsModal" role="dialog"
      aria-modal="true" aria-labelledby="modalTitle">
+
     <div class="modal-content">
         <button class="close" onclick="closeDetails()">Close ✕</button>
+
         <h2 id="modalTitle"></h2>
         <p id="modalDescription"></p>
+
         <h3>Technologies Used</h3>
         <div class="tags" id="modalTags"></div>
     </div>
@@ -319,6 +474,7 @@ const cards = [...document.querySelectorAll(".project-card")];
 function filterProjects() {
     const query = document.getElementById("search").value.toLowerCase().trim();
     const category = document.getElementById("category").value;
+
     let visible = 0;
 
     cards.forEach(card => {
@@ -327,9 +483,11 @@ function filterProjects() {
             card.textContent.toLowerCase().includes(query);
 
         const matchesCategory =
-            category === "all" || card.dataset.category === category;
+            category === "all" ||
+            card.dataset.category === category;
 
         const show = matchesText && matchesCategory;
+
         card.style.display = show ? "flex" : "none";
 
         if (show) visible++;
@@ -349,6 +507,7 @@ function showDetails(index) {
     const project = projects[index];
 
     document.getElementById("modalTitle").textContent = project.name;
+
     document.getElementById("modalDescription").textContent =
         project.description;
 
@@ -370,11 +529,15 @@ function closeDetails() {
 }
 
 document.getElementById("detailsModal").addEventListener("click", event => {
-    if (event.target.id === "detailsModal") closeDetails();
+    if (event.target.id === "detailsModal") {
+        closeDetails();
+    }
 });
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeDetails();
+    if (event.key === "Escape") {
+        closeDetails();
+    }
 });
 
 filterProjects();

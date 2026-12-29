@@ -8,12 +8,42 @@
 <link rel="stylesheet" href="../css/style.css">
 
 <style>
+body {
+    margin: 0;
+    background: #0b1020;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #11182b;
+}
+
+.nav-links a {
+    color: #ffffff;
+}
+
+.nav-links a:hover {
+    color: #a58bff;
+}
+
 .builder {
     max-width: 1200px;
     margin: 35px auto;
     padding: 20px;
 }
-.builder h1, .intro { text-align: center; }
+
+.builder h1 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.intro {
+    text-align: center;
+    color: #b7c0d2;
+    line-height: 1.6;
+}
 
 .builder-layout {
     display: grid;
@@ -21,61 +51,105 @@
     gap: 25px;
     align-items: start;
 }
-.form-panel, .preview-panel {
-    background: #151b2b;
-    border: 1px solid #334155;
+
+.form-panel,
+.preview-panel {
+    background: #151e33;
+    border: 1px solid #293451;
     border-radius: 14px;
     padding: 22px;
 }
-.form-panel h2 { margin-top: 25px; }
-.form-panel h2:first-child { margin-top: 0; }
+
+.form-panel h2,
+.preview-panel h2 {
+    color: #a58bff;
+    margin-top: 25px;
+}
+
+.form-panel h2:first-child {
+    margin-top: 0;
+}
 
 .form-group {
     margin: 14px 0;
 }
+
 .form-group label {
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
+    color: #e2e8f0;
 }
-.form-group input, .form-group textarea {
+
+.form-group input,
+.form-group textarea {
     width: 100%;
     box-sizing: border-box;
     padding: 11px;
     border-radius: 7px;
-    border: 1px solid #475569;
-    background: #222c40;
+    border: 1px solid #394966;
+    background: #202c43;
     color: white;
     font: inherit;
 }
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #8995aa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #a58bff;
+    box-shadow: 0 0 0 2px rgba(165,139,255,0.15);
+}
+
 .form-group textarea {
     min-height: 85px;
     resize: vertical;
 }
-.form-group input:focus, .form-group textarea:focus {
-    outline: 2px solid #60a5fa;
-}
+
 .help {
     color: #94a3b8;
     font-size: 12px;
 }
+
 .action-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
 }
+
 .action-buttons button {
     padding: 11px 15px;
     border: none;
     border-radius: 7px;
-    background: #2563eb;
+    background: #8062e9;
     color: white;
     cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
 }
-.action-buttons button:hover { background: #1d4ed8; }
-.action-buttons .secondary { background: #475569; }
 
+.action-buttons button:hover {
+    background: #9b7bff;
+}
+
+.action-buttons .secondary {
+    background: #475569;
+}
+
+.action-buttons .secondary:hover {
+    background: #64748b;
+}
+
+.preview-panel > .help {
+    color: #94a3b8;
+}
+
+/* Professional white resume preview */
 .resume-paper {
     background: white;
     color: #1e293b;
@@ -85,12 +159,14 @@
     overflow-wrap: anywhere;
     font-family: Arial, sans-serif;
 }
+
 .resume-paper h1 {
     color: #1e3a8a;
     margin: 0 0 8px;
     text-align: left;
     font-size: 28px;
 }
+
 .resume-paper h2 {
     color: #1e3a8a;
     font-size: 17px;
@@ -98,35 +174,68 @@
     padding-bottom: 5px;
     margin-top: 23px;
 }
+
 .resume-paper p {
     font-size: 13px;
     line-height: 1.6;
     margin: 5px 0;
 }
+
 .resume-paper .contact {
     color: #475569;
     font-size: 12px;
 }
+
 .resume-paper .resume-item {
     margin: 10px 0;
     white-space: pre-line;
 }
+
 .resume-paper .resume-skills {
     line-height: 1.8;
     font-size: 13px;
 }
+
 .placeholder {
     color: #64748b;
     font-style: italic;
 }
+
 @media(max-width:850px) {
-    .builder-layout { grid-template-columns: 1fr; }
+    .builder-layout {
+        grid-template-columns: 1fr;
+    }
 }
+
+@media(max-width:600px) {
+    .builder {
+        padding: 12px;
+    }
+
+    .builder h1 {
+        font-size: 25px;
+    }
+
+    .form-panel,
+    .preview-panel {
+        padding: 15px;
+    }
+
+    .resume-paper {
+        padding: 20px;
+    }
+}
+
 @media print {
-    body * { visibility: hidden !important; }
-    #resumePaper, #resumePaper * {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #resumePaper,
+    #resumePaper * {
         visibility: visible !important;
     }
+
     #resumePaper {
         position: absolute;
         left: 0;
@@ -137,6 +246,7 @@
         box-sizing: border-box;
         border-radius: 0;
     }
+
     @page {
         size: A4;
         margin: 0;
@@ -267,9 +377,11 @@
 <div class="resume-paper" id="resumePaper">
 
 <h1 id="previewName">Your Name</h1>
+
 <p class="contact" id="previewContact">
 Email | Phone | Location
 </p>
+
 <p class="contact" id="previewLinks"></p>
 
 <h2>Professional Summary</h2>
@@ -390,7 +502,9 @@ function downloadPDF() {
 }
 
 function clearForm() {
-    const confirmed = confirm("Are you sure you want to clear all resume details?");
+    const confirmed = confirm(
+        "Are you sure you want to clear all resume details?"
+    );
 
     if (!confirmed) return;
 

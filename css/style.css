@@ -1,234 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
 
-/* =========================
-   GLOBAL STYLING
-========================= */
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <title>Student Dashboard | CodeSphere</title>
 
-html {
-    scroll-behavior: smooth;
-}
+    <link rel="stylesheet" href="../css/style.css">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #0b1020;
-    color: #ffffff;
-}
+    <style>
+        body {
+            margin: 0;
+            background: #0b1020;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
 
-/* =========================
-   NAVIGATION BAR
-========================= */
+        .dashboard {
+            padding: 35px 7%;
+            color: #ffffff;
+        }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #11182b;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+        /* TOP BAR */
 
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: white;
-    text-decoration: none;
-}
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
 
-.logo span {
-    color: #9b7bff;
-}
+        .topbar h1 {
+            margin: 0;
+            color: #a58bff;
+            font-size: 30px;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
+        .logout-btn {
+            padding: 11px 22px;
+            background: #8062e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
 
-.nav-links a {
-    text-decoration: none;
-    color: #d0d5e5;
-    transition: 0.3s;
-}
+        .logout-btn:hover {
+            background: #6846d6;
+        }
 
-.nav-links a:hover {
-    color: #a58bff;
-}
+        /* WELCOME SECTION */
 
-.nav-btn,
-.primary-btn {
-    text-decoration: none;
-    background: #8062e9;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
+        .welcome {
+            background: linear-gradient(120deg, #11182b, #27204b);
+            border: 1px solid #493b79;
+            padding: 35px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
 
-.nav-btn:hover,
-.primary-btn:hover {
-    background: #6846d6;
-}
+        .welcome h2 {
+            color: #a58bff;
+            margin-bottom: 12px;
+            font-size: 26px;
+        }
 
-/* =========================
-   HERO SECTION
-========================= */
+        .welcome p {
+            color: #c1c8d8;
+            line-height: 1.7;
+        }
 
-.hero {
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    padding: 70px 10%;
-    background: linear-gradient(120deg, #11182b, #27204b);
-}
+        /* ACCOUNT INFORMATION */
 
-.hero-content {
-    max-width: 700px;
-}
+        .account-info {
+            background: #151e33;
+            border: 1px solid #293451;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
 
-.tagline {
-    color: #a58bff;
-    letter-spacing: 2px;
-    font-size: 13px;
-    margin-bottom: 22px;
-}
+        .account-info h2 {
+            color: #a58bff;
+            margin-bottom: 20px;
+        }
 
-.hero h1 {
-    font-size: clamp(40px, 6vw, 65px);
-    line-height: 1.15;
-}
+        .account-info p {
+            color: #c1c8d8;
+            margin: 13px 0;
+        }
 
-.hero h1 span {
-    color: #a58bff;
-}
+        .account-info strong {
+            color: #ffffff;
+        }
 
-.description {
-    color: #c1c8d8;
-    max-width: 550px;
-    line-height: 1.8;
-    margin: 22px 0 30px;
-}
+        /* FEATURES */
 
-/* =========================
-   FEATURES SECTION
-========================= */
+        .dashboard > h2 {
+            color: #a58bff;
+            margin-bottom: 22px;
+            font-size: 26px;
+        }
 
-.features {
-    padding: 75px 8%;
-    text-align: center;
-}
+        .dashboard .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            padding: 0;
+            text-align: left;
+        }
 
-.features h2,
-.about h2 {
-    font-size: 32px;
-}
+        .dashboard .feature-card {
+            display: block;
+            background: #151e33;
+            border: 1px solid #293451;
+            padding: 30px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-.section-description {
-    color: #aeb7cc;
-    margin: 15px 0 35px;
-}
+        .dashboard .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #9b7bff;
+            box-shadow: 0 8px 25px rgba(128, 98, 233, 0.15);
+        }
 
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
+        .dashboard .feature-card h3 {
+            color: #a58bff;
+            margin-bottom: 14px;
+            font-size: 19px;
+        }
 
-.feature-card {
-    background: #151e33;
-    padding: 30px 20px;
-    border: 1px solid #293451;
-    border-radius: 12px;
-    text-align: left;
-    transition: 0.3s;
-}
+        .dashboard .feature-card p {
+            color: #b7c0d2;
+            line-height: 1.7;
+            font-size: 14px;
+        }
 
-.feature-card:hover {
-    transform: translateY(-6px);
-    border-color: #9b7bff;
-}
+        #errorMessage {
+            color: #ff7777;
+            margin-top: 20px;
+        }
 
-.feature-card h3 {
-    margin-bottom: 14px;
-}
+        /* RESPONSIVE */
 
-.feature-card p {
-    color: #b7c0d2;
-    line-height: 1.6;
-}
+        @media (max-width: 600px) {
+            .dashboard {
+                padding: 25px 5%;
+            }
 
-/* =========================
-   ABOUT SECTION
-========================= */
+            .welcome {
+                padding: 25px;
+            }
 
-.about {
-    padding: 65px 10%;
-    text-align: center;
-    background: #11182b;
-}
+            .dashboard .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
 
-.about p {
-    max-width: 650px;
-    margin: 20px auto 0;
-    color: #c1c8d8;
-    line-height: 1.8;
-}
+<body>
 
-/* =========================
-   FOOTER
-========================= */
+    <main class="dashboard" id="dashboard" hidden>
 
-footer {
-    padding: 25px;
-    text-align: center;
-    color: #aeb7cc;
-    font-size: 14px;
-}
+        <!-- TOP BAR -->
 
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
+        <div class="topbar">
+            <h1>CodeSphere</h1>
 
-@media (max-width: 600px) {
+            <button class="logout-btn" id="logoutButton">
+                Logout
+            </button>
+        </div>
 
-    .navbar {
-        padding: 18px 5%;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
+        <!-- WELCOME SECTION -->
 
-    .nav-links {
-        gap: 15px;
-    }
+        <section class="welcome">
 
-    .hero {
-        padding: 65px 7%;
-    }
+            <h2>
+                Welcome, <span id="studentName">Student</span>!
+            </h2>
 
-    .features {
-        padding: 55px 6%;
-    }
+            <p>
+                Your learning journey continues here.
+                Learn, practice and build your skills with CodeSphere.
+            </p>
 
-}
-/* FEATURE CARD LINKS */
+        </section>
 
-.feature-card {
-    display: block;
-    text-decoration: none;
-    color: white;
-    cursor: pointer;
-}
+        <!-- ACCOUNT INFORMATION -->
 
-.feature-card span {
-    display: inline-block;
-    margin-top: 18px;
-    color: #a58bff;
-    font-size: 14px;
-    font-weight: bold;
-}
+        <section class="account-info">
+
+            <h2>My Account</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="accountName"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="accountEmail"></span>
+            </p>
+
+        </section>
+
+        <!-- FEATURES -->
+
+        <h2>Explore CodeSphere</h2>
+
+        <section class="features">
+
+            <a href="playground.html" class="feature-card">
+
+                <h3>Code Playground</h3>
+
+                <p>
+                    Write and execute programs in multiple programming languages.
+                </p>
+
+            </a>
+
+            <a href="notes.html" class="feature-card">
+
+                <h3>Notes Library</h3>
+
+                <p>
+                    Study programming and computer science subjects.
+                </p>
+
+            </a>
+
+            <a href="quiz.html" class="feature-card">
+
+                <h3>Technical Quiz</h3>
+
+                <p>
+                    Test your technical knowledge and improve your skills.
+                </p>
+
+            </a>
+
+            <a href="dsa.html" class="feature-card">
+
+                <h3>DSA Visualizer</h3>
+
+                <p>
+                    Understand algorithms through visual demonstrations.
+                </p>
+
+            </a>
+
+            <a href="projects.html" class="feature-card">
+
+                <h3>Project Showcase</h3>
+
+                <p>
+                    Explore project ideas and programming examples.
+                </p>
+
+            </a>
+
+            <a href="resume.html" class="feature-card">
+
+                <h3>Resume Builder</h3>
+
+                <p>
+                    Create and download your professional resume.
+                </p>
+
+            </a>
+
+        </section>
+
+        <p id="errorMessage"></p>
+
+    </main>
+
+    <script>
+
+        const API_URL = "https://codesphere-8fcy.onrender.com";
+
+        // CHECK LOGIN
+
+        async function checkLogin() {
+
+            const savedUser =
+                sessionStorage.getItem("codesphereUser");
+
+            if (!savedUser) {
+
+                window.location.replace("login.html");
+                return;
+
+            }
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                if (!user || !user.id || !user.email) {
+                    throw new Error("Invalid session data");
+                }
+
+                document.getElementById("studentName").textContent =
+                    user.name;
+
+                document.getElementById("accountName").textContent =
+                    user.name;
+
+                document.getElementById("accountEmail").textContent =
+                    user.email;
+
+                document.getElementById("dashboard").hidden = false;
+
+            }
+
+            catch (error) {
+
+                sessionStorage.removeItem("codesphereUser");
+
+                window.location.replace("login.html");
+
+            }
+
+        }
+
+
+        // LOGOUT
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function() {
+
+                const button = this;
+
+                button.disabled = true;
+                button.textContent = "Logging out...";
+
+                try {
+
+                    const response = await fetch(
+                        `${API_URL}/api/logout`,
+                        {
+                            method: "POST",
+                            credentials: "include"
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Logout request failed");
+                    }
+
+                    sessionStorage.removeItem("codesphereUser");
+
+                    window.location.replace("login.html");
+
+                }
+
+                catch (error) {
+
+                    document.getElementById("errorMessage")
+                        .textContent =
+                        "Unable to log out. Please try again.";
+
+                    button.disabled = false;
+                    button.textContent = "Logout";
+
+                }
+
+            });
+
+
+        // INITIALIZE DASHBOARD
+
+        checkLogin();
+
+    </script>
+
+</body>
+</html>
