@@ -1,5 +1,5 @@
 
-from flask import Flask, request, jsonify, session
+from flask import Flask, request, jsonify, session, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -13,6 +13,30 @@ import re
 load_dotenv()
 
 app = Flask(__name__)
+
+# Serve CodeSphere frontend from the project root
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+@app.route("/")
+def homepage():
+    return send_from_directory(BASE_DIR, "index.html")
+
+@app.route("/pages/<path:filename>")
+def frontend_pages(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "pages"), filename)
+
+@app.route("/css/<path:filename>")
+def frontend_css(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "css"), filename)
+
+@app.route("/js/<path:filename>")
+def frontend_js(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "js"), filename)
+
+@app.route("/assets/<path:filename>")
+def frontend_assets(filename):
+    return send_from_directory(os.path.join(BASE_DIR, "assets"), filename)
+
 
 # --------------------------------
 # SECURITY AND SESSION SETTINGS
