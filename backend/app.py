@@ -20,6 +20,16 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 @app.route("/")
 def homepage():
     return send_from_directory(BASE_DIR, "index.html")
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://codesphere-8fcy.onrender.com/</loc>
+    </url>
+</urlset>
+"""
+    return app.response_class(xml, mimetype="application/xml")
 
 @app.route("/google155669e7f54059d7.html")
 def google_verification():
