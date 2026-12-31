@@ -30,7 +30,6 @@ def sitemap():
 </urlset>
 """
     return app.response_class(xml, mimetype="application/xml")
-
 @app.route("/robots.txt")
 def robots():
     content = """User-agent: *
@@ -39,7 +38,6 @@ Allow: /
 Sitemap: https://codesphere-8fcy.onrender.com/sitemap.xml
 """
     return app.response_class(content, mimetype="text/plain")
-
 
 @app.route("/google155669e7f54059d7.html")
 def google_verification():
